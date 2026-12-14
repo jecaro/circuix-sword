@@ -4,7 +4,7 @@ ovmerge-src: final: prev: {
     name = "ovmerge";
     src = ovmerge-src;
 
-    buildInputs = [ prev.pkgs.perl ];
+    buildInputs = [ prev.pkgs.python3 ];
 
     phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
 
@@ -15,7 +15,7 @@ ovmerge-src: final: prev: {
         cd ovmerge
       fi
 
-      cp ovmerge $out/bin
+      cp ovmerge ovmerge_engine.py $out/bin
     '';
   };
 
