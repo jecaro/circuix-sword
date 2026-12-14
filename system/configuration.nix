@@ -63,7 +63,7 @@
     dbus.implementation = "broker";
     openssh.enable = true;
     # Dont keep too much logs
-    journald.extraConfig = "SystemMaxUse=50M";
+    journald.settings.Journal.SystemMaxUse = "50M";
   };
 
   systemd.services = {
