@@ -22,7 +22,7 @@ final: prev: {
       "-Dxlib-lease=disabled"
     ];
 
-    outputs = final.lib.lists.subtractLists [ "osmesa" "spirv2dxil" ] old.outputs;
+    outputs = final.lib.lists.subtractLists [ "osmesa" ] old.outputs;
 
     # postFixup passes $opencl/lib/libRusticlOpenCL.so to patchelf, but with
     # rusticl disabled the file is never built.
