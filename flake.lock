@@ -116,16 +116,16 @@
     "retroarch-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1781860375,
-        "narHash": "sha256-TLvSjBEq3JDG86QFYfYYdk6xQBy6zTroJboarXyqXKQ=",
+        "lastModified": 1797543099,
+        "narHash": "sha256-CqxHvEOcUsT9NYfmcnZtvVffj19LIziWsV1W+rzuBNw=",
         "owner": "jecaro",
         "repo": "RetroArch",
-        "rev": "857a215cd972bfe96c1be565ffe7a4ba27016a29",
+        "rev": "f3c19bcdc069d92fe9f828019b31d1f1017faac3",
         "type": "github"
       },
       "original": {
         "owner": "jecaro",
-        "ref": "circuix-sword-26.05",
+        "ref": "circuix-sword-26.11",
         "repo": "RetroArch",
         "type": "github"
       }
