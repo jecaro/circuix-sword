@@ -15,6 +15,10 @@ assert builtins.elem variant [ "320x240" "640x480" ];
       availableKernelModules = [ "mmc_block" ];
       # No TPM on the board
       systemd.tpm2.enable = false;
+      # Faster to decompress than zstd on the Cortex-A53
+      compressor = "lz4";
+      # Smaller to read for U-Boot, decompresses as fast as the default level
+      compressorArgs = [ "-l" "-12" ];
     };
     # Required for GPIO to work
     kernelParams = [ "iomem=relaxed" ];
