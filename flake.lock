@@ -50,22 +50,6 @@
         "type": "github"
       }
     },
-    "nixos-pi-zero-2-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1771397883,
-        "narHash": "sha256-udGrTLXWswEmjOCn84tWJoTd2220KarrCOoHPbiw/W0=",
-        "owner": "plmercereau",
-        "repo": "nixos-pi-zero-2",
-        "rev": "9005a43edafff1e7a0e8c2d59c5546c199af3f7c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "plmercereau",
-        "repo": "nixos-pi-zero-2",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796541329,
@@ -135,7 +119,6 @@
         "arduino-index": "arduino-index",
         "arduino-nix": "arduino-nix",
         "nixos-hardware": "nixos-hardware",
-        "nixos-pi-zero-2-src": "nixos-pi-zero-2-src",
         "nixpkgs": "nixpkgs_2",
         "ovmerge-src": "ovmerge-src",
         "retroarch-src": "retroarch-src"
