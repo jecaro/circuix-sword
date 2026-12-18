@@ -9,7 +9,11 @@ assert builtins.elem variant [ "320x240" "640x480" ];
   boot = {
     # Timeout before the loader boots the default menu item
     loader.timeout = 1;
-    initrd.availableKernelModules = [ "usbhid" "usb_storage" ];
+    # Only what is needed to mount the root partition from the SD card
+    initrd = {
+      includeDefaultModules = false;
+      availableKernelModules = [ "mmc_block" ];
+    };
     # Required for GPIO to work
     kernelParams = [ "iomem=relaxed" ];
     # Turn off the buildin audio module. The speaker uses a MicroII USB sound
@@ -26,6 +30,9 @@ assert builtins.elem variant [ "320x240" "640x480" ];
   };
 
   hardware = {
+    # Set by sd-image.nix, fills the initrd with modules for other boards
+    enableAllHardware = lib.mkForce false;
+
     # The wifi firmware
     firmware = lib.mkForce [ pkgs.rtl8723-firmware ];
 
