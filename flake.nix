@@ -4,13 +4,6 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
-    # The sources of the overlays are here:
-    # https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays
-    rpifirmware = {
-      url = "github:raspberrypi/linux/rpi-6.12.y";
-      flake = false;
-    };
-
     ovmerge-src = {
       type = "github";
       owner = "raspberrypi";
@@ -42,7 +35,6 @@
     , nixos-pi-zero-2-src
     , nixpkgs
     , ovmerge-src
-    , rpifirmware
     , retroarch-src
     , arduino-nix
     , arduino-index
@@ -69,7 +61,7 @@
               {
                 imports = [
                   (import ./system/sd-image.nix variant nixos-pi-zero-2-src)
-                  (import ./system/hardware.nix variant nixos-hardware rpifirmware)
+                  (import ./system/hardware.nix variant nixos-hardware)
                   (import ./system/configuration.nix)
                   "${modulesPath}/profiles/minimal.nix"
                   "${modulesPath}/profiles/perlless.nix"

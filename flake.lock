@@ -138,25 +138,7 @@
         "nixos-pi-zero-2-src": "nixos-pi-zero-2-src",
         "nixpkgs": "nixpkgs_2",
         "ovmerge-src": "ovmerge-src",
-        "retroarch-src": "retroarch-src",
-        "rpifirmware": "rpifirmware"
-      }
-    },
-    "rpifirmware": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797248551,
-        "narHash": "sha256-7zX5xTBzytv8i7ttm+ia1j44hFESgCe45CcNLeb3WLs=",
-        "owner": "raspberrypi",
-        "repo": "linux",
-        "rev": "fefecb86ee4660ce19924b2d36c61c8e5a9e883e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "raspberrypi",
-        "ref": "rpi-6.12.y",
-        "repo": "linux",
-        "type": "github"
+        "retroarch-src": "retroarch-src"
       }
     }
   },
