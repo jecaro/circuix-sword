@@ -12,11 +12,6 @@
       flake = false;
     };
 
-    nixos-pi-zero-2-src = {
-      url = "github:plmercereau/nixos-pi-zero-2";
-      flake = false;
-    };
-
     retroarch-src = {
       url = "github:jecaro/RetroArch/circuix-sword-26.11";
       flake = false;
@@ -32,7 +27,6 @@
 
   outputs =
     { nixos-hardware
-    , nixos-pi-zero-2-src
     , nixpkgs
     , ovmerge-src
     , retroarch-src
@@ -60,7 +54,7 @@
             ({ config, modulesPath, pkgs, ... }:
               {
                 imports = [
-                  (import ./system/sd-image.nix variant nixos-pi-zero-2-src)
+                  (import ./system/sd-image.nix variant)
                   (import ./system/hardware.nix variant nixos-hardware)
                   (import ./system/configuration.nix)
                   "${modulesPath}/profiles/minimal.nix"
