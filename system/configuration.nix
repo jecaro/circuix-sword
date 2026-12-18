@@ -116,5 +116,9 @@
     };
   };
 
-  system.stateVersion = "24.11";
+  system = {
+    # Deployed from another machine with nixos-rebuild --target-host
+    disableInstallerTools = true;
+    stateVersion = "24.11";
+  };
 }
