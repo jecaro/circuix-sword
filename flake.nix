@@ -25,7 +25,7 @@
     };
 
     retroarch-src = {
-      url = "github:jecaro/RetroArch/circuix-sword-26.05";
+      url = "github:jecaro/RetroArch/circuix-sword-26.11";
       flake = false;
     };
 
