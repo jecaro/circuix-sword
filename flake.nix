@@ -68,7 +68,6 @@
                 ];
 
                 disabledModules = [
-                  "${modulesPath}/profiles/all-hardware.nix"
                   "${modulesPath}/profiles/base.nix"
                 ];
 
