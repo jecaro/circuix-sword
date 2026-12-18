@@ -11,6 +11,14 @@ retroarch-src: final: prev:
 
   retroarch-bare = (prev.retroarch-bare.override {
     withWayland = false;
+    # Only keep the assets the RGUI menu can use
+    retroarch-assets = prev.retroarch-assets.overrideAttrs (old: {
+      postInstall = ''
+        find $out/share/retroarch/assets -mindepth 1 -maxdepth 1 \
+          -not -name fonts -not -name pkg -not -name rgui -not -name sounds \
+          -exec rm -rf {} +
+      '';
+    });
   }).overrideAttrs
     (old: {
       # The disable switch doesn't seem to be enough to get rid of these deps
