@@ -29,12 +29,13 @@ retroarch-src: final: prev:
         final.pipewire
         # for qt
         final.qt6.qtbase
-        # for gtk
-        final.wrapGAppsHook3
       ]
         old.buildInputs;
-      nativeBuildInputs = final.lib.lists.remove
+      nativeBuildInputs = final.lib.lists.subtractLists [
         final.qt6.wrapQtAppsHook
+        # pulls gtk in the wrapper
+        final.wrapGAppsHook3
+      ]
         old.nativeBuildInputs;
 
       configureFlags = (old.configureFlags or [ ]) ++ [
