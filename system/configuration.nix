@@ -29,6 +29,8 @@
       # next reboot.
       wifi.scanRandMacAddress = false;
     };
+    # No modem on the device
+    modemmanager.enable = false;
   };
 
   users.users.pi = {
