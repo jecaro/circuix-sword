@@ -57,7 +57,7 @@
     pkgs.alsa-utils
     pkgs.cs-hud
     pkgs.retroarch
-    pkgs.vim
+    pkgs.nvi
     pkgs.wiringpi
   ] ++ lib.lists.optional withFlashCSFirmware pkgs.flash-cs-firmware;
 
