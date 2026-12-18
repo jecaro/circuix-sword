@@ -13,6 +13,8 @@ assert builtins.elem variant [ "320x240" "640x480" ];
     initrd = {
       includeDefaultModules = false;
       availableKernelModules = [ "mmc_block" ];
+      # No TPM on the board
+      systemd.tpm2.enable = false;
     };
     # Required for GPIO to work
     kernelParams = [ "iomem=relaxed" ];
