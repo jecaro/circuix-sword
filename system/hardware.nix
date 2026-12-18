@@ -4,6 +4,7 @@ assert builtins.elem variant [ "320x240" "640x480" ];
 {
   imports = [
     nixos-hardware.nixosModules.raspberry-pi-3
+    (import ./kernel.nix nixos-hardware)
   ];
 
   boot = {
@@ -41,6 +42,8 @@ assert builtins.elem variant [ "320x240" "640x480" ];
 
     # The wifi firmware
     firmware = lib.mkForce [ pkgs.rtl8723-firmware ];
+    # The kernel is built without firmware decompression
+    firmwareCompression = "none";
 
     # Enable opengl for SDL2 to use
     graphics.enable = true;
