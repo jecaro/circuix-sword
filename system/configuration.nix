@@ -66,6 +66,8 @@
     openssh.enable = true;
     # Dont keep too much logs
     journald.settings.Journal.SystemMaxUse = "50M";
+    # The root is a plain partition, no LVM
+    lvm.enable = false;
   };
 
   systemd.services = {
