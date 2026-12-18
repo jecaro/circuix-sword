@@ -1,4 +1,4 @@
-variant: nixos-hardware: rpifirmware:
+variant: nixos-hardware:
 { config, lib, pkgs, ... }:
 assert builtins.elem variant [ "320x240" "640x480" ];
 {
@@ -48,7 +48,7 @@ assert builtins.elem variant [ "320x240" "640x480" ];
           inherit name;
 
           dtsFile = pkgs.runCommand "dtoverlay-${name}" { } ''
-            cd ${rpifirmware}/arch/arm/boot/dts/overlays
+            cd ${config.boot.kernelPackages.kernel.src}/arch/arm/boot/dts/overlays
             ${pkgs.ovmerge}/bin/ovmerge ${name} | sed "s/brcm,bcm2835/brcm,bcm2837/g" > $out
           '';
         })
