@@ -20,6 +20,12 @@ in
       });
 
     kernelPatches = [{
+      # Stock snd-usb-audio gives the MicroII sound card a -1dB to 0dB volume
+      # range, way too loud. Patch recreated from:
+      # https://github.com/weese/Circuit-Sword/tree/5241ded2721c560d20aa9f9912809b9221f190de/sound-module
+      name = "snd-usb-audio-fix-volume";
+      patch = ./snd-usb-audio-fix-volume.patch;
+    } {
       name = "circuix-config";
       patch = null;
       structuredExtraConfig = {
