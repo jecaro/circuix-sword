@@ -19,6 +19,8 @@
   networking = {
     hostName = "circuix";
     firewall.enable = false;
+    # The kernel is built without IPv6
+    enableIPv6 = false;
 
     useDHCP = false;
     networkmanager = {
