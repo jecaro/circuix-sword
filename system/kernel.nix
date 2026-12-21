@@ -58,6 +58,24 @@ in
         MD = no;
         NETFILTER = no;
         PPP = no;
+
+        # The first tracer to register waits a second at boot for the trace
+        # events update
+        FTRACE = no;
+        # Unused debuggers, KGDB selects kprobes
+        KGDB = no;
+        KPROBES = no;
+        # systemd probes the BPF cgroup features at boot, it takes half a
+        # second
+        CGROUP_BPF = no;
+        # systemd loads the module at boot, IPv4 is enough
+        IPV6 = no;
+
+        # Unused filesystems, virtualization and security modules
+        F2FS_FS = no;
+        VIRTUALIZATION = no;
+        SECURITY_APPARMOR = no;
+        PCI = no;
       }
       # Only the wifi chip and the USB Ethernet dongles are used
       // vendors "NET_VENDOR" [
