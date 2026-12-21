@@ -122,6 +122,8 @@
 
   system = {
     disableInstallerTools = true;
+    # Faster than the bash activation script at boot
+    nixos-init.enable = true;
     stateVersion = "24.11";
   };
 }
