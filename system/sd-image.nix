@@ -70,6 +70,9 @@ assert builtins.elem variant [ "320x240" "640x480" ];
     # U-Boot loads the generation device tree, which has our overlays
     loader.generic-extlinux-compatible.useGenerationDeviceTree = true;
 
+    # Only print errors on the consoles, printing slows down the boot
+    consoleLogLevel = 4;
+
     supportedFilesystems = {
       # Disable building zfs, it takes a long time
       zfs = lib.mkForce false;
