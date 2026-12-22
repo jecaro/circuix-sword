@@ -32,7 +32,6 @@ volatile struct CS_CONFIG_T c = {
   .setting_debug = false,
 
   // GPIO
-  .gpio_pin_pwrsw = 37,
   .gpio_pin_pg = 38,
   .gpio_pin_chrg = 36,
   .gpio_pin_wifi = 34,

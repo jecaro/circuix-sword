@@ -101,12 +101,8 @@
         wantedBy = [ "multi-user.target" ];
         after = [ "dev-ttyACM0.device" ];
         wants = [ "dev-ttyACM0.device" ];
-        path = [
-          # cs-hud uses amixer to change the volume
-          pkgs.alsa-utils
-          # it also needs to be able to find cs_shutdown.sh
-          pkgs.cs-hud
-        ];
+        # cs-hud uses amixer to change the volume
+        path = [ pkgs.alsa-utils ];
         serviceConfig = {
           ExecStart = "${pkgs.cs-hud}/bin/cs-hud";
           Group = "users";

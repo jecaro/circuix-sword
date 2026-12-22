@@ -42,7 +42,6 @@ struct CS_CONFIG_T {
   bool setting_debug;
 
   // GPIO
-  int gpio_pin_pwrsw;
   int gpio_pin_pg;
   int gpio_pin_chrg;
   int gpio_pin_wifi;

@@ -29,7 +29,6 @@
 
 // Default some sensible values
 volatile struct CS_STATE_T cs_state = {
-  .power_switch_on  = true,
   .mode_button_on   = false,
 
   .wifi_state       = true,
@@ -196,28 +195,6 @@ int8_t get_volume()
   }
 }
 
-void state_do_poweroff()
-{
-  FILE *fd;
-
-  // Perform safe action first
-  fd = popen("cs_shutdown.sh", "r");
-  if (fd == NULL) {
-    printf("[!] ERROR: Failed to run cs_shutdown.sh before power down\n");
-  } else {
-    printf("[*] Running cs_shutdown.sh..\n");
-
-    char buf[256];
-    while (fgets(buf, sizeof(buf)-1, fd) != NULL) {
-      printf("[d] %s", buf);
-    }
-
-    pclose(fd);
-
-    exit(0);
-  }
-}
-
 //-----------------------------------------------------------------------------
 
 bool state_init()
@@ -364,9 +341,6 @@ void state_process_volume()
 void state_process_aux_gpio()
 {
   // Read any configured GPIOs
-  if (c.gpio_pin_pwrsw > -1) {
-    cs_state.power_switch_on = digitalRead(c.gpio_pin_pwrsw);
-  }
   if (c.gpio_pin_chrg > -1) {
     cs_state.chrg_state = digitalRead(c.gpio_pin_chrg);
   }

@@ -85,19 +85,19 @@ Below are the features of the original `cs-hud` and their equivalent in
 `circuix-sword` where applicable.
 
 Currently working:
-- safe shutdown
 - mode + up/down: volume
 - mode + left/right: brightness
 - mode + Y/X: speaker
 
+Moved out of `cs-hud`:
+- safe shutdown: handled by the `gpio-shutdown` overlay and `systemd`
+- mode + A/B: wifi. The wifi is set up in `retroarch`
+- HUD battery level: displayed in `retroarch`
+- HUD wifi status: displayed in `retroarch` in `Settings/Wi-Fi`
+
 Not working:
 - mode + start/select: on screen keyboard. Disabled as it is not possible with 
   KMS.
-- mode + A/B: wifi. wifi setup is now possible with plain `retroarch`
-
-HUD:
-- battery level: the battery level is displayed in `retroarch`
-- wifi: the wifi status can be viewed in `retroarch` in `Settings/Wi-Fi`
 - temperature: not displayed yet
 
 Not tested:
