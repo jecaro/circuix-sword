@@ -118,6 +118,13 @@
       retroarch = {
         description = "retroarch Service";
         wantedBy = [ "multi-user.target" ];
+        # Start without waiting for basic.target, RetroArch doesn't use D-Bus
+        unitConfig.DefaultDependencies = false;
+        after = [ "sysinit.target" ];
+        requires = [ "sysinit.target" ];
+        # Still stopped cleanly on shutdown, so it saves its config
+        conflicts = [ "shutdown.target" ];
+        before = [ "shutdown.target" ];
         path = [
           pkgs.gawk
           pkgs.networkmanager
