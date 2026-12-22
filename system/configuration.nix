@@ -70,53 +70,73 @@
     lvm.enable = false;
   };
 
-  systemd.services = {
+  systemd = {
+    # Mask the generators for features the device doesn't have, they slow down
+    # the boot
+    generators = lib.genAttrs [
+      "systemd-bless-boot-generator"
+      "systemd-clonesetup-generator"
+      "systemd-cryptsetup-generator"
+      "systemd-factory-reset-generator"
+      "systemd-gpt-auto-generator"
+      "systemd-hibernate-resume-generator"
+      "systemd-imds-generator"
+      "systemd-import-generator"
+      "systemd-integritysetup-generator"
+      "systemd-ssh-generator"
+      "systemd-system-update-generator"
+      "systemd-tpm2-generator"
+      "systemd-veritysetup-generator"
+    ] (_: "/dev/null");
 
-    # Dont wait to be online to carry on with the boot process
-    NetworkManager-wait-online.enable = false;
+    services = {
 
-    cs-hud = {
-      description = "Circuit Sword HUD/OSD Service";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "dev-ttyACM0.device" ];
-      wants = [ "dev-ttyACM0.device" ];
-      path = [
-        # cs-hud uses amixer to change the volume
-        pkgs.alsa-utils
-        # it also needs to be able to find cs_shutdown.sh
-        pkgs.cs-hud
-      ];
-      serviceConfig = {
-        ExecStart = "${pkgs.cs-hud}/bin/cs-hud";
-        Group = "users";
-        # Make the socket readable by the group users
-        UMask = "0002";
+      # Dont wait to be online to carry on with the boot process
+      NetworkManager-wait-online.enable = false;
+
+      cs-hud = {
+        description = "Circuit Sword HUD/OSD Service";
+        wantedBy = [ "multi-user.target" ];
+        after = [ "dev-ttyACM0.device" ];
+        wants = [ "dev-ttyACM0.device" ];
+        path = [
+          # cs-hud uses amixer to change the volume
+          pkgs.alsa-utils
+          # it also needs to be able to find cs_shutdown.sh
+          pkgs.cs-hud
+        ];
+        serviceConfig = {
+          ExecStart = "${pkgs.cs-hud}/bin/cs-hud";
+          Group = "users";
+          # Make the socket readable by the group users
+          UMask = "0002";
+        };
       };
-    };
 
-    retroarch = {
-      description = "retroarch Service";
-      wantedBy = [ "multi-user.target" ];
-      path = [
-        pkgs.gawk
-        pkgs.networkmanager
-        pkgs.retroarch
-      ];
-      serviceConfig = {
-        User = "pi";
-        ExecStart = pkgs.writeShellScript "start-retroarch.sh" ''
-          # Bootstrap the config if it does not exist
-          if [ ! -d ~/.config/retroarch ]; then
-            mkdir -p ~/.config
-            cp -r ${../files/retroarch} ~/.config/retroarch
-            chmod u+w -R ~/.config/retroarch
-          fi
+      retroarch = {
+        description = "retroarch Service";
+        wantedBy = [ "multi-user.target" ];
+        path = [
+          pkgs.gawk
+          pkgs.networkmanager
+          pkgs.retroarch
+        ];
+        serviceConfig = {
+          User = "pi";
+          ExecStart = pkgs.writeShellScript "start-retroarch.sh" ''
+            # Bootstrap the config if it does not exist
+            if [ ! -d ~/.config/retroarch ]; then
+              mkdir -p ~/.config
+              cp -r ${../files/retroarch} ~/.config/retroarch
+              chmod u+w -R ~/.config/retroarch
+            fi
 
-          # Start retroarch
-          exec ${pkgs.retroarch}/bin/retroarch
-        '';
+            # Start retroarch
+            exec ${pkgs.retroarch}/bin/retroarch
+          '';
+        };
+        environment = { CS_HUD_SOCKET = "/tmp/cs-hud.sock"; };
       };
-      environment = { CS_HUD_SOCKET = "/tmp/cs-hud.sock"; };
     };
   };
 
