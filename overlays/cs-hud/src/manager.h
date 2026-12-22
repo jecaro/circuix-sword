@@ -36,7 +36,7 @@
 
 void manager_init();
 void manager_unload();
-bool manager_process();
+void manager_process();
 
 //-----------------------------------------------------------------------------
 

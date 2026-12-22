@@ -65,6 +65,8 @@ assert builtins.elem variant [ "320x240" "640x480" ];
           "sdio-overlay.dts,poll_once=false"
           # For safe shutdown
           "gpio-poweroff-overlay.dts,gpiopin=39,active_low=\"y\""
+          # The power switch, low when off, sends KEY_POWER to logind
+          "gpio-shutdown-overlay.dts,gpio_pin=37,active_low=1,gpio_pull=1"
           # Hardware acceleration for SDL2
           "vc4-kms-v3d-overlay.dts,nohdmi"
           # Specific settings for the screen

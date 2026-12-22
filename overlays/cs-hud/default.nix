@@ -15,7 +15,6 @@ final: _: {
     installPhase = ''
       mkdir -p $out/bin
       cp cs-hud $out/bin/
-      cp cs_shutdown.sh $out/bin/
     '';
   };
 

@@ -34,7 +34,7 @@ static uint8_t tick = 0;
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 
-bool manager_process()
+void manager_process()
 {
   // SERIAL FAST: add get vol and status commands to to the queue
   if (tick % c.interval_serial_fast == 0) {
@@ -67,7 +67,6 @@ bool manager_process()
     tick = 0;
 
     if (c.setting_debug) {
-      printf("[d] power: %i\n", cs_state.power_switch_on);
       printf("[d] chrg:  %i\n", cs_state.chrg_state);
       printf("[d] pg:    %i\n", cs_state.pg_state);
       printf("[d] volt:  %.2f\n", cs_state.batt_voltage);
@@ -81,8 +80,6 @@ bool manager_process()
       printf("-------------\n");
     }
   }
-
-  return cs_state.power_switch_on;
 }
 
 //-----------------------------------------------------------------------------

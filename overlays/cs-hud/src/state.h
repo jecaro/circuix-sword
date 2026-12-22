@@ -137,7 +137,6 @@ struct CS_KEYS_T {
 };
 
 struct CS_STATE_T {
-  bool power_switch_on; //Power switch in ON position?
   bool mode_button_on;  // Mode button pressed?
 
   bool chrg_state;      // Charging LED on? (currently charging)
@@ -177,7 +176,6 @@ extern volatile struct CS_STATE_T cs_state;
 
 bool state_init(void);
 void state_unload(void);
-void state_do_poweroff(void);
 
 void state_process_aux_gpio(void);
 void state_process_slow_serial(void);
